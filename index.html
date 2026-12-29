@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Kasper Westeraa</title>
+<meta name="description" content="Official website of Kasper Westeraa, Danish electronic music artist. Music, news and press.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Jost:wght@600;700&display=swap">
 <style>
@@ -56,30 +57,6 @@
     text-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 22px rgba(0,0,0,.45);
   }
   nav a { color: var(--cover-blue); text-decoration: none; width: fit-content; }
-  .has-single { container-type: size; }
-  .has-single::after { content: ""; position: absolute; inset: 0; background: rgba(12,11,10,.28); pointer-events: none; }
-  .single {
-    position: absolute; z-index: 3; inset: 0;
-    display: flex; align-items: center; justify-content: center; gap: 6cqh;
-    color: var(--cover-blue); text-decoration: none; text-transform: uppercase;
-  }
-  .single img { display: block; width: 68cqh; aspect-ratio: 1; box-shadow: 0 10px 34px rgba(0,0,0,.5); transition: transform .3s ease; }
-  .single .txt { display: flex; flex-direction: column; gap: 2.2cqh; }
-  .single strong { font-family: var(--display); font-weight: 400; font-size: 15cqh; line-height: .9; color: var(--cover-blue); text-shadow: 0 0 24px rgba(0,0,0,.35); }
-  .single em { font-style: normal; font-family: var(--menu); font-weight: 700; font-size: 8.5cqh; letter-spacing: .03em; text-shadow: 0 0 14px rgba(0,0,0,.5); }
-  .single b { font-family: var(--menu); font-weight: 700; font-size: 4.6cqh; letter-spacing: .16em; text-shadow: 0 0 12px rgba(0,0,0,.5); }
-  .single:hover img, .single:focus-visible img { transform: scale(1.03); }
-  .single:hover b, .single:focus-visible b { text-decoration: underline; text-underline-offset: .25em; }
-  .single:focus-visible { outline: 1px solid #fff; outline-offset: -6px; }
-  @container (max-aspect-ratio: 1/1) {
-    .single { flex-direction: column; gap: 4cqh; text-align: center; }
-    .single img { width: 62cqw; }
-    .single strong { font-size: 15cqw; }
-    .single em { font-size: 10cqw; }
-    .single b { font-size: 6.5cqw; }
-  }
-  @media (prefers-reduced-motion: reduce) { .single img { transition: none; } }
-
   h1 {
     position: absolute; z-index: 2; margin: 0;
     left: max(14px, env(safe-area-inset-left, 0px));
@@ -151,6 +128,8 @@
   .news-links { display: flex; gap: 22px; margin-top: 6px; font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
   .news-links .go { color: var(--cover-blue); text-decoration: none; }
   .news-links .go:hover, .news-links .go:focus-visible { text-decoration: underline; text-underline-offset: .25em; outline: none; }
+  .news p a.pl { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .news p a.pl:hover, .news p a.pl:focus-visible { text-decoration-thickness: 2px; outline: none; }
   @media (max-width: 700px) { .news { grid-template-columns: 1fr; gap: 18px; } .news img { max-width: 260px; } }
   .press-photo { margin: 0; max-width: 340px; }
   .press-photo img { display: block; width: 100%; height: auto; max-width: 100%; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
@@ -176,17 +155,12 @@
   <main class="wall" aria-label="Kasper Westeraa">
     <h1><span>Kasper</span> <span>Westeraa</span></h1>
     <nav aria-label="Menu">
-      <a href="#musik" data-view="musik">Musik</a>
-      <a href="#nyheder" data-view="nyheder">Nyheder</a>
-      <a href="#presse" data-view="presse">Presse</a>
+      <a href="#music" data-view="music">Music</a>
+      <a href="#news" data-view="news">News</a>
+      <a href="#press" data-view="press">Press</a>
     </nav>
     <div class="tile t1"><video src="v/03.mp4" poster="v/03.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t2 has-single"><video src="v/05.mp4" poster="v/05.jpg" autoplay muted loop playsinline preload="auto"></video>
-      <a class="single" href="https://open.spotify.com/album/2qMzk2SGezenn93teCuerJ" target="_blank" rel="noopener">
-        <img src="cover.jpg" alt="Coveret til Challenger / Glue">
-        <span class="txt"><strong>Udvalgt</strong><em>Challenger / Glue</em><b>Lyt her ↗</b></span>
-      </a>
-    </div>
+    <div class="tile t2"><video src="v/05.mp4" poster="v/05.jpg" autoplay muted loop playsinline preload="auto"></video></div>
     <div class="tile t3"><video src="v/01.mp4" poster="v/01.jpg" autoplay muted loop playsinline preload="auto"></video></div>
     <div class="tile t4"><video src="v/07.mp4" poster="v/07.jpg" autoplay muted loop playsinline preload="auto"></video></div>
     <div class="tile t5"><video src="v/02.mp4" poster="v/02.jpg" autoplay muted loop playsinline preload="auto"></video></div>
@@ -194,37 +168,45 @@
     <div class="tile t7"><video src="v/04.mp4" poster="v/04.jpg" autoplay muted loop playsinline preload="auto"></video></div>
     <div class="tile t8"><video src="v/03.mp4" poster="v/03.jpg" autoplay muted loop playsinline preload="auto"></video></div>
     <div class="tile t9"><video src="v/08.mp4" poster="v/08.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <section class="sheet" id="musik-view" hidden aria-label="Musik">
+    <section class="sheet" id="music-view" hidden aria-label="Music">
       <div class="sheet-in">
-        <h2>Musik</h2>
+        <h2>Music</h2>
         <ul class="releases" id="releases"></ul>
-        <span class="alls"><a class="all" href="https://open.spotify.com/artist/2861mpfZ1YkYaEuk7VtiiD" target="_blank" rel="noopener">Kasper Westeraa på Spotify ↗</a><a class="all" href="https://www.youtube.com/channel/UCkzL78_ONo8FhER-1NiDn0Q" target="_blank" rel="noopener">Kasper Westeraa på YouTube ↗</a><a class="all" href="https://kasper-westeraa-music.bandcamp.com/" target="_blank" rel="noopener">Kasper Westeraa på Bandcamp ↗</a></span>
+        <span class="alls"><a class="all" href="https://open.spotify.com/artist/2861mpfZ1YkYaEuk7VtiiD" target="_blank" rel="noopener">Kasper Westeraa on Spotify ↗</a><a class="all" href="https://www.youtube.com/channel/UCkzL78_ONo8FhER-1NiDn0Q" target="_blank" rel="noopener">Kasper Westeraa on YouTube ↗</a><a class="all" href="https://kasper-westeraa-music.bandcamp.com/" target="_blank" rel="noopener">Kasper Westeraa on Bandcamp ↗</a></span>
       </div>
     </section>
-    <section class="sheet" id="nyheder-view" hidden aria-label="Nyheder">
+    <section class="sheet" id="news-view" hidden aria-label="News">
       <div class="sheet-in">
-        <h2>Nyheder</h2>
+        <h2>News</h2>
         <article class="news">
-          <img src="covers/instance-monad-maybe-where.jpg" alt="Coveret til Instance Monad Maybe Where // a-&gt;a-&gt;Bool" loading="lazy">
+          <img src="covers/tencenturies.jpg" alt="Cover of TenCenturies" loading="lazy">
           <div class="news-body">
-            <time datetime="2023-01-20">20. januar 2023</time>
-            <h3>Instance Monad Maybe Where // a-&gt;a-&gt;Bool er ude</h3>
-            <p>Ny single fra Kasper Westeraa på Dutch Poetry Records med to numre: &ldquo;Instance Monad Maybe Where&rdquo; og &ldquo;a -&gt; a -&gt; Bool&rdquo;.</p>
-            <span class="news-links"><a class="go" href="https://open.spotify.com/album/0cEC5D7VRmJ7Pa2ZsWvPN9" target="_blank" rel="noopener">Spotify ↗</a><a class="go" href="https://www.youtube.com/playlist?list=OLAK5uy_lExMPg2oCkE6jleB_VsEKqfb2S8F5rueI" target="_blank" rel="noopener">YouTube ↗</a></span>
+            <time datetime="2026-12-29">29 December 2026</time>
+            <h3>TenCenturies on Current Ambient, Chill and Downtempo Masterworks</h3>
+            <p>&ldquo;TenCenturies&rdquo; has been added to <a class="pl" href="https://open.spotify.com/playlist/5zFoG62NeAnXEL6mXXNJfN" target="_blank" rel="noopener">Current Ambient, Chill and Downtempo Masterworks</a>, a playlist curated by dalaitom.</p>
+            <span class="news-links"><a class="go" href="https://open.spotify.com/album/2mHxaIrniCHKw8PpUxF2Zs" target="_blank" rel="noopener">Spotify ↗</a><a class="go" href="https://www.youtube.com/playlist?list=OLAK5uy_k1oApQoWtyCPRJzjNQqNXBvaISJY-GO78" target="_blank" rel="noopener">YouTube ↗</a></span>
+          </div>
+        </article>
+        <article class="news">
+          <img src="covers/challenger-glue.jpg" alt="Cover of Challenger / Glue" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-12">December 2026</time>
+            <h3>Challenger on Electronic, IDM &amp; Glitch</h3>
+            <p>&ldquo;Challenger&rdquo; has been added to <a class="pl" href="https://open.spotify.com/playlist/62930eUL5gUBinRfrbBh7H" target="_blank" rel="noopener">Electronic, IDM &amp; Glitch</a>, curated by Dora.</p>
+            <span class="news-links"><a class="go" href="https://open.spotify.com/album/2qMzk2SGezenn93teCuerJ" target="_blank" rel="noopener">Spotify ↗</a><a class="go" href="https://www.youtube.com/playlist?list=OLAK5uy_noIhmJf14qD6wEsXQd0p0JWnBwwgcDOqY" target="_blank" rel="noopener">YouTube ↗</a></span>
           </div>
         </article>
       </div>
     </section>
-    <section class="sheet" id="presse-view" hidden aria-label="Presse">
+    <section class="sheet" id="press-view" hidden aria-label="Press">
       <div class="sheet-in">
-        <h2>Presse</h2>
+        <h2>Press</h2>
         <figure class="press-photo">
           <img src="pressefoto.jpg" alt="Kasper Westeraa" width="896" height="1195" loading="lazy">
         </figure>
-        <p class="bio">Kasper Westeraa er en dansk musiker og producer, der laver elektronisk musik på sine egne præmisser, med inspiration fra blandt andre Thom Yorke, Jan Jelinek og Kraftwerk. Gennem sit eget selskab, Dutch Poetry Records, bevæger soloprojektet sig frit mellem markante danske udgivelser (<i>kviksoelv</i>, <i>Afgud</i>, <i>elektrisk substans</i>) og mere abstrakte, stemningsfulde stykker (<i>TenCenturies</i>, <i>17_04_28</i>). Drevet af instinkt frem for faste skabeloner skaber hver udgivelse sit eget tydelige lydunivers.</p>
-        <p class="bio" lang="en">Kasper Westeraa is a Danish musician and producer making electronic music on his own terms, drawing inspiration from artists like Thom Yorke, Jan Jelinek, and Kraftwerk. Through his own label, Dutch Poetry Records, the solo project moves freely between distinct Danish releases (<i>kviksoelv</i>, <i>Afgud</i>, <i>elektrisk substans</i>) and more abstract, atmospheric pieces (<i>TenCenturies</i>, <i>17_04_28</i>). Driven by instinct rather than fixed templates, each release builds its own clear sonic world.</p>
+        <p class="bio">Kasper Westeraa is a Danish musician and producer making electronic music on his own terms, drawing inspiration from artists like Thom Yorke, Jan Jelinek, and Kraftwerk. Through his own label, Dutch Poetry Records, the solo project moves freely between distinct Danish releases (<i>kviksoelv</i>, <i>Afgud</i>, <i>elektrisk substans</i>) and more abstract, atmospheric pieces (<i>TenCenturies</i>, <i>17_04_28</i>). Driven by instinct rather than fixed templates, each release builds its own clear sonic world.</p>
         <div class="contact">
-          <span class="label">Kontakt</span>
+          <span class="label">Contact</span>
           <span class="mail"><span id="mail">kasperwesteraa@gmail.com</span></span>
         </div>
       </div>
@@ -265,8 +247,8 @@
     list.appendChild(li);
   });
 
-  // Views: #musik, #nyheder and #presse open a sheet over the wall; anything else shows the front page.
-  const VIEWS = ['musik', 'nyheder', 'presse'];
+  // Views: #music, #news and #press open a sheet over the wall; anything else shows the front page.
+  const VIEWS = ['music', 'news', 'press'];
   function route() {
     const cur = location.hash.slice(1);
     VIEWS.forEach(v => { document.getElementById(v + '-view').hidden = v !== cur; });
