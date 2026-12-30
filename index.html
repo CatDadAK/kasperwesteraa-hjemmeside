@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+  /* Close: shown only while Music, News or Press is open */
+  .close-view {
+    position: absolute; z-index: 6;
+    top: max(18px, env(safe-area-inset-top, 0px));
+    right: max(20px, env(safe-area-inset-right, 0px));
+    color: var(--cover-blue);
+    font-family: var(--menu);
+    font-weight: 700;
+    font-size: clamp(22px, 2.6vw, 38px);
+    line-height: 1.12;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-shadow: 0 1px 2px rgba(0,0,0,.45), 0 0 22px rgba(0,0,0,.45);
+  }
+  .close-view:hover, .close-view:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; outline: none; }
+  @media (max-width: 700px) { .close-view { font-size: 26px; } }
+</style>
 <title>Kasper Westeraa</title>
 <meta name="description" content="Official website of Kasper Westeraa, Danish electronic music artist. Music, news and press.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -159,15 +177,16 @@
       <a href="#news" data-view="news">News</a>
       <a href="#press" data-view="press">Press</a>
     </nav>
-    <div class="tile t1"><video src="v/03.mp4" poster="v/03.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t2"><video src="v/05.mp4" poster="v/05.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t3"><video src="v/01.mp4" poster="v/01.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t4"><video src="v/07.mp4" poster="v/07.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t5"><video src="v/02.mp4" poster="v/02.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t6"><video src="v/06.mp4" poster="v/06.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t7"><video src="v/04.mp4" poster="v/04.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t8"><video src="v/03.mp4" poster="v/03.jpg" autoplay muted loop playsinline preload="auto"></video></div>
-    <div class="tile t9"><video src="v/08.mp4" poster="v/08.jpg" autoplay muted loop playsinline preload="auto"></video></div>
+    <a class="close-view" id="close-view" href="#" hidden>Close</a>
+    <div class="tile t1"><video data-src="v/03.mp4" poster="v/03.jpg" autoplay muted loop playsinline preload="none"></video></div>
+    <div class="tile t2"><video data-src="v/05.mp4" poster="v/05.jpg" autoplay muted loop playsinline preload="none"></video></div>
+    <div class="tile t3"><video data-src="v/01.mp4" poster="v/01.jpg" autoplay muted loop playsinline preload="none"></video></div>
+    <div class="tile t4"><video data-src="v/07.mp4" poster="v/07.jpg" autoplay muted loop playsinline preload="none"></video></div>
+    <div class="tile t5"><video data-src="v/02.mp4" poster="v/02.jpg" autoplay muted loop playsinline preload="none"></video></div>
+    <div class="tile t6"><video data-src="v/06.mp4" poster="v/06.jpg" autoplay muted loop playsinline preload="none"></video></div>
+    <div class="tile t7"><video data-src="v/04.mp4" poster="v/04.jpg" autoplay muted loop playsinline preload="none"></video></div>
+    <div class="tile t8"><video data-src="v/03.mp4" poster="v/03.jpg" autoplay muted loop playsinline preload="none"></video></div>
+    <div class="tile t9"><video data-src="v/08.mp4" poster="v/08.jpg" autoplay muted loop playsinline preload="none"></video></div>
     <section class="sheet" id="music-view" hidden aria-label="Music">
       <div class="sheet-in">
         <h2>Music</h2>
@@ -190,7 +209,7 @@
         <article class="news">
           <img src="covers/challenger-glue.jpg" alt="Cover of Challenger / Glue" loading="lazy">
           <div class="news-body">
-            <time datetime="2026-12">December 2026</time>
+            <time datetime="2026-12-24">24 December 2026</time>
             <h3>Challenger on Electronic, IDM &amp; Glitch</h3>
             <p>&ldquo;Challenger&rdquo; has been added to <a class="pl" href="https://open.spotify.com/playlist/62930eUL5gUBinRfrbBh7H" target="_blank" rel="noopener">Electronic, IDM &amp; Glitch</a>, curated by Dora.</p>
             <span class="news-links"><a class="go" href="https://open.spotify.com/album/2qMzk2SGezenn93teCuerJ" target="_blank" rel="noopener">Spotify ↗</a><a class="go" href="https://www.youtube.com/playlist?list=OLAK5uy_noIhmJf14qD6wEsXQd0p0JWnBwwgcDOqY" target="_blank" rel="noopener">YouTube ↗</a></span>
@@ -215,13 +234,44 @@
 </div>
 
 <script>
-  // Stagger start points so the loops never line up, and stop motion for viewers who ask for less.
+  // Posters appear first. Load only visible clips, in tile order (largest first).
+  // Start from the first frame instead of seeking ahead before the clips have loaded.
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.tile video').forEach((v, i) => {
-    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
-    v.addEventListener('loadedmetadata', () => { try { v.currentTime = (i * 0.73) % (v.duration || 1); } catch (e) {} }, { once: true });
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
-  });
+  const wallVideos = [...document.querySelectorAll('.tile video')];
+  function loadWallVideos() {
+    wallVideos.forEach((v, i) => {
+      const visible = v.parentElement.getClientRects().length > 0;
+      if (!visible) { if (!v.paused) v.pause(); return; }
+      if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+      if (!v.getAttribute('src')) {
+        v.preload = 'auto';
+        v.src = v.dataset.src;
+      }
+      v.muted = true;
+      if (!v.dataset.started) {
+        v.dataset.started = '1';
+        if (i > 0) {
+          // After the first loop, offset the clips so their loops do not line up.
+          let last = 0;
+          const offset = () => {
+            const t = v.currentTime;
+            if (t < last && last - t > (v.duration || 1) / 2) {
+              v.removeEventListener('timeupdate', offset);
+              try { v.currentTime = (i * 0.73) % (v.duration || 1); } catch (e) {}
+            }
+            last = t;
+          };
+          v.addEventListener('timeupdate', offset);
+        }
+      }
+      if (v.paused) {
+        const pr = v.play();
+        if (pr && pr.catch) pr.catch(() => {});
+      }
+    });
+  }
+  loadWallVideos();
+  window.addEventListener('resize', loadWallVideos);
   // Releases, newest first. Add new ones at the top.
   const RELEASES = [
     { title: 'Instance Monad Maybe Where // a->a->Bool', cover: 'covers/instance-monad-maybe-where.jpg', type: 'Single', date: '2023-01-20', yt: 'https://www.youtube.com/playlist?list=OLAK5uy_lExMPg2oCkE6jleB_VsEKqfb2S8F5rueI', url: 'https://open.spotify.com/album/0cEC5D7VRmJ7Pa2ZsWvPN9' },
@@ -247,20 +297,105 @@
     list.appendChild(li);
   });
 
+
   // Views: #music, #news and #press open a sheet over the wall; anything else shows the front page.
   const VIEWS = ['music', 'news', 'press'];
+  const closeView = document.getElementById('close-view');
   function route() {
     const cur = location.hash.slice(1);
+    const open = VIEWS.includes(cur);
     VIEWS.forEach(v => { document.getElementById(v + '-view').hidden = v !== cur; });
     document.querySelectorAll('nav a[data-view]').forEach(a => {
       if (a.dataset.view === cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    closeView.hidden = !open;
+  }
+  function plainClick(e) {
+    return !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+  }
+  function goHome() {
+    const cur = location.hash.slice(1);
+    if (!VIEWS.includes(cur)) return;
+    if (document.activeElement === closeView) {
+      const link = document.querySelector('nav a[data-view="' + cur + '"]');
+      if (link) link.focus({ preventScroll: true });
+    }
+    if (history.state && history.state.kwPanel) history.back();
+    else {
+      history.replaceState(null, '', location.pathname + location.search);
+      route();
+    }
   }
   document.querySelectorAll('nav a[data-view]').forEach(a => a.addEventListener('click', e => {
-    if (location.hash === '#' + a.dataset.view) { e.preventDefault(); location.hash = ''; }
+    if (!plainClick(e)) return;
+    e.preventDefault();
+    const target = '#' + a.dataset.view;
+    if (location.hash === target) { goHome(); return; }
+    if (VIEWS.includes(location.hash.slice(1))) history.replaceState(history.state, '', target);
+    else history.pushState({ kwPanel: true }, '', target);
+    route();
   }));
+  closeView.addEventListener('click', e => { if (plainClick(e)) { e.preventDefault(); goHome(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' || e.key === 'Esc') goHome();
+  });
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
   route();
+
+  // Desktop: line the left ink edge of the E in KASPER up with the seam between the two tiles behind it.
+  function alignTitleE() {
+    const h1 = document.querySelector('h1');
+    h1.style.left = '';
+    if (window.matchMedia('(max-width: 700px)').matches) return;
+    const cs = getComputedStyle(h1);
+    const fontSize = parseFloat(cs.fontSize);
+    const scale = 4;
+    const node = h1.querySelector('span').firstChild;
+    const range = document.createRange();
+    range.setStart(node, 4); range.setEnd(node, 5);
+    const box = range.getBoundingClientRect();
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(fontSize * scale * 2);
+    canvas.height = Math.ceil(fontSize * scale * 2);
+    const ctx = canvas.getContext('2d');
+    ctx.font = cs.fontWeight + ' ' + (fontSize * scale) + 'px ' + cs.fontFamily;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.fillStyle = '#fff';
+    ctx.textBaseline = 'alphabetic';
+    const origin = Math.ceil(fontSize * scale * .25);
+    ctx.fillText('E', origin, fontSize * scale * 1.4);
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let ink = -1;
+    const midStart = Math.floor(fontSize * scale * .8);
+    const midEnd = Math.floor(fontSize * scale * 1.0);
+    for (let x = 0; x < canvas.width; x++) {
+      let sum = 0;
+      for (let y = midStart; y < midEnd; y++) sum += data[(y * canvas.width + x) * 4 + 3];
+      if (sum / ((midEnd - midStart) * 255) >= .5) { ink = x; break; }
+    }
+    if (ink < 0) return;
+    const inkLeft = box.left + (ink - origin) / scale;
+    const t6 = document.querySelector('.t6').getBoundingClientRect();
+    const t7 = document.querySelector('.t7').getBoundingClientRect();
+    const seam = (t6.right + t7.left) / 2;
+    const baseLeft = h1.getBoundingClientRect().left;
+    h1.style.left = (baseLeft + seam - inkLeft) + 'px';
+  }
+  let alignPending = false;
+  function scheduleAlign() {
+    if (alignPending) return;
+    alignPending = true;
+    requestAnimationFrame(() => { alignPending = false; alignTitleE(); });
+  }
+  alignTitleE();
+  if (document.fonts) {
+    document.fonts.ready.then(scheduleAlign);
+    if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', scheduleAlign);
+  }
+  window.addEventListener('resize', scheduleAlign);
+  window.addEventListener('pageshow', scheduleAlign);
 
 </script>
 
